@@ -131,7 +131,7 @@ def write_project_json(out_dir: Path, m: dict, p: dict, reg: platforms.Registry)
         "created_at": prev.get("created_at") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "video": f"{slug}.mp4",
         "cover": "cover.png" if cover.exists() else None,
-        **({"cover_3x4": "cover-3x4.png"} if (out_dir / "cover-3x4.png").exists() else {}),
+        **{f"cover_{r}": f"cover-{r}.png" for r in ("3x4", "4x3") if (out_dir / f"cover-{r}.png").exists()},
         "publish": publish,
     }
     if any(pid != platforms.DEFAULT_PROFILE for pid in rendered):   # additive keys, only when another format is in play
@@ -189,6 +189,9 @@ def section(pf: platforms.Platform, blk: dict, full: str, slug: str, reg: platfo
     profile_id = reg.resolve(pf.profile)[0].id
     files = (f"Video: `output/final/{slug}/{platforms.video_name(slug, profile_id)}`  ·  "
              f"Cover: `output/final/{slug}/{platforms.cover_name(profile_id)}`")
+    if pf.file_stem == "wechat":
+        files += (f"\n\n竖封面 (3:4): `output/final/{slug}/cover-3x4.png`  ·  "
+                  f"横封面 (4:3): `output/final/{slug}/cover-4x3.png`")
     return (f"## {pf.name}\n\n{files}\n\n**{title_label}** ({len(blk['title'])} {unit})\n\n```\n{blk['title']}\n```\n\n"
             f"**{desc_label}** ({len(full)} {unit})\n\n```\n{full}\n```\n\n")
 

@@ -247,3 +247,14 @@ def test_wechat_title_rejects_symbols_the_platform_refuses():
 def test_clean_title_turns_commas_into_spaces_and_drops_other_marks():
     allowed = platforms.load().platform("wechat_channels").title_punct
     assert publish_meta.clean_title("不再手写代码，是常态的终结！", allowed) == "不再手写代码 是常态的终结"
+
+
+def test_the_wechat_section_names_the_3x4_and_4x3_covers_and_project_json_lists_them(run):
+    rc, out, err = run(LEGACY, files=["cover.png", "cover-3x4.png", "cover-4x3.png"])
+    assert rc == 0, err
+    project = json.loads((out / "project.json").read_text())
+    assert (project["cover_3x4"], project["cover_4x3"]) == ("cover-3x4.png", "cover-4x3.png")
+    md = (out / "publish.md").read_text()
+    wechat, douyin = md.split("## 微信视频号")[1].split("## 抖音")
+    assert "output/final/demo/cover-3x4.png" in wechat and "output/final/demo/cover-4x3.png" in wechat
+    assert "cover-4x3" not in douyin

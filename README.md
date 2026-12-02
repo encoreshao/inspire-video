@@ -189,7 +189,8 @@ Everything is written under `~/.inspire-video/output/`:
 | `final/<slug>/` | everything to publish, in one folder per project: |
 | `final/<slug>/<slug>.mp4` | the finished video |
 | `final/<slug>/cover.png` | the cover image (rendered with every final video): category, title, subtitle, the poster and the speaker name only |
-| `final/<slug>/cover-3x4.png` | the same cover at 3:4 (1080 by 1440), rendered with the 9:16 cover |
+| `final/<slug>/cover-3x4.png` | the same cover at 3:4 (1080 by 1440), rendered with the 9:16 cover: WeChat Channels' portrait cover (竖封面) |
+| `final/<slug>/cover-4x3.png` | a landscape 4:3 cover (1440 by 1080), rendered with the 9:16 cover: WeChat Channels' landscape cover (横封面) |
 | `final/<slug>/publish.md` | title, description and hashtags for each target platform (plus one `publish_<platform>.txt` each) |
 | `cache/` | downloaded URL sources |
 

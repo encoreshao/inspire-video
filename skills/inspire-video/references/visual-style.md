@@ -24,7 +24,7 @@ The manifest `layout` field (or `render.py --layout`) picks the frame. Every lay
 | `split` | Two-block poster: the footage fills the top half edge to edge with only a category tag over it; the bottom half is a solid block in the theme accent with the headline, captions and credit in the color that reads on it. | A bold, graphic look; medium shots. |
 | `banner` | Near-black three-part frame: headline on a full-width accent band, full-width footage, large centered captions. | The common Douyin style; launches and punchy quotes. |
 
-Layouts on dark grounds (`backdrop`, `cinema`, `split` title, `banner`) use the theme's `bright` accent so the accent stays readable. Covers keep their text inside the middle 3:4 band of a 9:16 cover. Always check a still of `cinema` and `split` for the crop.
+Layouts on dark grounds (`backdrop`, `cinema`, `split` title, `banner`) use the theme's `bright` accent so the accent stays readable. Covers keep their text inside the middle 3:4 band of a 9:16 cover. Every layout shares one landscape cover (`cover-4x3.png`, `video/src/layouts/Landscape.tsx`): headline band on top, the poster at full width below. Always check a still of `cinema` and `split` for the crop.
 
 ## Composition of `classic` (top to bottom)
 

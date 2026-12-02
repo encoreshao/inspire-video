@@ -44,7 +44,7 @@ WeChat Channels rejects most symbols in the short title: only 《》, quotes, co
 }
 ```
 
-`publish` is keyed by each platform's `file_stem` (`wechat` for WeChat Channels, the id otherwise). `videos` and `covers` appear only when a listed platform uses a profile other than `vertical-9x16`; they list the files that exist. `cover_3x4` appears when `cover-3x4.png` exists. `cover` is `null` when `cover.png` does not exist yet; run the script again after the cover is rendered.
+`publish` is keyed by each platform's `file_stem` (`wechat` for WeChat Channels, the id otherwise). `videos` and `covers` appear only when a listed platform uses a profile other than `vertical-9x16`; they list the files that exist. `cover_3x4` and `cover_4x3` appear when `cover-3x4.png` and `cover-4x3.png` exist. WeChat Channels asks for both: upload `cover-3x4.png` as 竖封面 and `cover-4x3.png` as 横封面 (its own landscape layout; a 3:4 image cropped to 4:3 loses the lower half). `cover` is `null` when `cover.png` does not exist yet; run the script again after the cover is rendered.
 
 ## Writing rules
 

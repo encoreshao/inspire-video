@@ -189,6 +189,8 @@ Codex 没有插件安装方式，请用方式一、二或三。
 | `final/<slug>/` | 每个项目一个文件夹，发布所需文件都在里面： |
 | `final/<slug>/<slug>.mp4` | 成品视频 |
 | `final/<slug>/cover.png` | 封面图（每次渲染成品视频时自动生成） |
+| `final/<slug>/cover-3x4.png` | 3:4 封面（1080 x 1440），视频号竖封面 |
+| `final/<slug>/cover-4x3.png` | 4:3 横版封面（1440 x 1080），视频号横封面 |
 | `final/<slug>/publish.md` | 每个目标平台的标题、描述和话题标签（另有每个平台各一份 `publish_<platform>.txt`） |
 | `cache/` | 下载的链接素材 |
 

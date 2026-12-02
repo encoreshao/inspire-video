@@ -57,16 +57,18 @@ def run(tmp_path, monkeypatch):
 
 
 def outputs(calls):
-    return [(c[2], c[5].split("output/")[-1]) for c in calls if not c[5].endswith("cover-3x4.png")]
+    return [(c[2], c[5].split("output/")[-1]) for c in calls if not c[5].endswith(("cover-3x4.png", "cover-4x3.png"))]
 
 
-def test_default_cover_also_renders_a_3x4_cover(run):
+def test_default_cover_also_renders_the_wechat_3x4_and_4x3_covers(run):
     rc, calls, proj = run()
     assert rc == 0
-    last = calls[-1]
-    assert last[5].endswith("final/demo/cover-3x4.png")
-    props = json.loads((proj / "cover_props-3x4.json").read_text())
-    assert (props["profile"]["width"], props["profile"]["height"]) == (1080, 1440)
+    assert [c[5].split("final/demo/")[-1] for c in calls[-2:]] == ["cover-3x4.png", "cover-4x3.png"]
+    portrait = json.loads((proj / "cover_props-3x4.json").read_text())
+    assert (portrait["profile"]["width"], portrait["profile"]["height"]) == (1080, 1440)
+    landscape = json.loads((proj / "cover_props-4x3.json").read_text())
+    assert (landscape["profile"]["width"], landscape["profile"]["height"]) == (1440, 1080)
+    assert landscape["headline"] == portrait["headline"]
 
 
 def test_without_flags_nothing_changes(run):
@@ -94,7 +96,8 @@ def test_another_profile_gets_its_own_files_and_props(run):
     assert "profile" not in json.loads((proj / "props.json").read_text())
     cover_props = json.loads((proj / "cover_props-portrait-4x5.json").read_text())
     assert cover_props["profile"]["height"] == 1350
-    assert any(a == f"--props={proj / 'props-portrait-4x5.json'}" for a in calls[3])
+    render_4x5 = next(c for c in calls if c[5].endswith("demo-portrait-4x5.mp4"))
+    assert f"--props={proj / 'props-portrait-4x5.json'}" in render_4x5
 
 
 def test_an_unsupported_profile_falls_back_with_a_visible_warning(run, capsys):

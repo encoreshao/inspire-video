@@ -21,9 +21,12 @@ def quiet_log() -> list[str]:
 
 
 ROOT = Path(__file__).resolve().parent.parent
-# Cover-only format: 3:4, the ratio WeChat Channels asks for besides the video's own cover.
 LAYOUTS = ["classic", "backdrop", "cinema", "quote", "split", "banner"]  # video/src/layouts/index.tsx
-COVER_3X4 = {"id": "cover-3x4", "width": 1080, "height": 1440, "safeX": 80, "safeTop": 90, "safeBottom": 150, "titleTop": 110, "compact": True}
+# Cover-only formats WeChat Channels asks for besides the video's own cover: 竖封面 3:4 and 横封面 4:3.
+EXTRA_COVERS = [
+    {"id": "cover-3x4", "width": 1080, "height": 1440, "safeX": 80, "safeTop": 90, "safeBottom": 150, "titleTop": 110, "compact": True},
+    {"id": "cover-4x3", "width": 1440, "height": 1080, "safeX": 80, "safeTop": 80, "safeBottom": 80, "titleTop": 80, "compact": True},
+]
 
 
 def validate(m: dict, clip_seconds: float | None) -> None:
@@ -177,18 +180,20 @@ def main() -> int:
         if r.returncode == 0:
             print(f"Rendered: {out}")
             if profile.id == default_id:
-                render_cover_3x4(cprops)
+                for extra in EXTRA_COVERS:
+                    render_extra_cover(cprops, extra)
             return 0
         return cover_frame_grab(profile, out, r.returncode)
 
-    def render_cover_3x4(cprops: dict) -> None:
-        """The 3:4 cover (1080x1440) some platforms ask for, with the same content as cover.png."""
-        out3 = final_dir / "cover-3x4.png"
-        cfile3 = proj / "cover_props-3x4.json"
-        cfile3.write_text(json.dumps({**cprops, "profile": COVER_3X4}, ensure_ascii=False, indent=2))
-        r3 = subprocess.run(["npx", "remotion", "still", "src/index.ts", "InspireCover", str(out3), f"--props={cfile3}", *quiet_log()],
-                            cwd=ROOT / "video")
-        print(f"Rendered: {out3}" if r3.returncode == 0 else f"WARNING: the 3:4 cover failed to render ({out3})", file=sys.stderr if r3.returncode else sys.stdout)
+    def render_extra_cover(cprops: dict, extra: dict) -> None:
+        """A cover-only format (cover-3x4.png, cover-4x3.png) with the same content as cover.png."""
+        ratio = extra["id"].removeprefix("cover-")
+        out = final_dir / f"{extra['id']}.png"
+        cfile = proj / f"cover_props-{ratio}.json"
+        cfile.write_text(json.dumps({**cprops, "profile": extra}, ensure_ascii=False, indent=2))
+        r = subprocess.run(["npx", "remotion", "still", "src/index.ts", "InspireCover", str(out), f"--props={cfile}", *quiet_log()],
+                           cwd=ROOT / "video")
+        print(f"Rendered: {out}" if r.returncode == 0 else f"WARNING: the {ratio} cover failed to render ({out})", file=sys.stderr if r.returncode else sys.stdout)
 
     def cover_frame_grab(profile, out, failed_code: int) -> int:
         """A failed cover must not block delivery: use a frame of the finished video (else of the clip)."""

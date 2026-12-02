@@ -6,6 +6,7 @@ import type {CoverProps} from '../Cover';
 import {BackdropCover, BackdropShort} from './Backdrop';
 import {BannerCover, BannerShort} from './Banner';
 import {CinemaCover, CinemaShort} from './Cinema';
+import {LandscapeCover} from './Landscape';
 import {QuoteCover, QuoteShort} from './Quote';
 import {SplitCover, SplitShort} from './Split';
 
@@ -27,6 +28,7 @@ export const InspireShort: React.FC<Props> = (props) => {
 };
 
 export const InspireCover: React.FC<CoverProps> = (props) => {
+  if (props.profile && props.profile.width > props.profile.height) return <LandscapeCover {...props} />;
   const {Cover} = pick(props.layout);
   return <Cover {...props} />;
 };
